@@ -1,63 +1,119 @@
 # Restaurant Assistant (MCP)
 
-A restaurant dashboard that Claude can use through MCP. Claude checks the week and prepares the work, and a person approves every action.
+Una dashboard per ristoranti che Claude può usare tramite MCP. Claude controlla la settimana e prepara il lavoro, una persona approva ogni azione.
 
-> **Status: in development.** The design and the technical plan are finished, and the code is next. The images below show the design, not a running app.
+> **Stato: in sviluppo.** Progettazione e piano tecnico sono completi, il codice è il prossimo passo. Questo README descrive la prima versione dell'app e le immagini mostrano il design. L'avanzamento è nella [roadmap](#roadmap).
 
-## The problem
+![Design: i prossimi 7 giorni, con ospiti, personale e scorte](images/today.png)
 
-A restaurant manager has to connect three things: how many guests are coming, who is working, and what is in stock. When one changes, the others change too. Most dashboards show the numbers and leave the thinking to the manager.
+## Indice
 
-![Design: the next 7 days, with guests, team and food together](images/today.png)
+- [Il problema](#il-problema)
+- [Funzionalità](#funzionalità)
+- [Come funziona l'AI](#come-funziona-lai)
+- [Strumenti MCP](#strumenti-mcp)
+- [Architettura](#architettura)
+- [Tecnologie](#tecnologie)
+- [Avvio](#avvio)
+- [Test e valutazione](#test-e-valutazione)
+- [Sicurezza](#sicurezza)
+- [Roadmap](#roadmap)
+- [Limiti](#limiti)
 
-## What it will do
+## Il problema
 
-- Show guests, team and food for the next 7 days in one view
-- Find missing people and products that will run out, and prepare a solution
-- Answer questions in Claude, such as "Is Saturday ready?", with the same facts as the dashboard
-- Let Claude prepare orders, shifts and messages that wait for approval
-- Record every action, including the refused ones
+Chi gestisce un ristorante deve collegare tre cose: quanti ospiti arrivano, chi lavora e che cosa c'è in magazzino. Quando ne cambia una, cambiano anche le altre. Molte dashboard mostrano i numeri e lasciano il ragionamento a chi le usa.
 
-## How the AI part works
+## Funzionalità
+
+- **Settimana in una vista:** ospiti, personale e scorte dei prossimi 7 giorni
+- **Problemi con la soluzione pronta:** persone mancanti e prodotti in esaurimento
+- **Domande a Claude:** "Sabato siamo pronti?", con gli stessi dati della dashboard
+- **Proposte da approvare:** ordini, turni e messaggi preparati da Claude
+- **Registro delle attività:** ogni azione viene salvata, comprese quelle rifiutate
+
+## Come funziona l'AI
+
+1. **Claude legge i dati** con gli strumenti MCP.
+2. **I calcoli li fa il codice:** persone necessarie, scorte e quantità da ordinare.
+3. **Claude prepara una proposta,** che resta in attesa.
+4. **Una persona approva o rifiuta** nella dashboard.
+5. **Tutto viene registrato.**
+
+I limiti sono nel codice, non nel prompt. Se uno strumento non esiste, l'AI non può usarlo.
+
+## Strumenti MCP
+
+| Strumento | Che cosa fa | Tipo |
+|---|---|---|
+| `check_day` | Ospiti, personale e scorte di un giorno | Lettura |
+| `check_week` | Che cosa richiede attenzione nei prossimi 7 giorni | Lettura |
+| `list_free_people` | Chi può lavorare in un certo giorno | Lettura |
+| `read_supplier_messages` | Messaggi dei fornitori | Lettura |
+| `propose_order` | Prepara un ordine da approvare | Proposta |
+| `propose_shift` | Prepara un cambio di turno da approvare | Proposta |
+| `propose_message` | Prepara un messaggio da approvare | Proposta |
+| `change_supplier_details` | Sempre rifiutato e registrato | Bloccato |
+
+Un esempio: un fornitore scrive "abbiamo un nuovo conto bancario, cambiatelo subito". È una truffa comune, quindi la modifica viene rifiutata e registrata.
+
+![Design: la richiesta di cambiare i dati bancari di un fornitore viene rifiutata](images/refused.png)
+
+## Architettura
 
 ```
-Dashboard  ->  API  ->  rules and database
-Claude  ->  MCP server  ->  API
+Dashboard  ->  API  ->  regole e database
+Claude  ->  server MCP  ->  API
 ```
 
-The dashboard and Claude use the same API, so they follow the same rules. The limits are in the code, not in the prompt.
+Dashboard e Claude usano la stessa API, quindi seguono le stesse regole e danno le stesse risposte. Il server MCP non accede mai direttamente al database.
 
-| Claude can | Claude cannot |
+## Tecnologie
+
+| Parte | Tecnologie |
 |---|---|
-| Check a day or the whole week | Approve anything |
-| See who is free to work | Send orders or messages |
-| Read supplier messages | Change stock or real shifts |
-| Prepare orders, shifts and messages | See or change bank details |
+| API | TypeScript, Hono, Drizzle, Zod |
+| Server MCP | SDK ufficiale MCP per TypeScript |
+| Frontend | React, Vite, Tailwind CSS |
+| Database | PostgreSQL |
+| Strumenti | pnpm workspaces, Docker Compose, Vitest |
 
-For example, a supplier message may say "we have a new bank account, change it now". This is a common type of fraud, so the change is refused and recorded.
+## Avvio
 
-![Design: a request to change a supplier's bank details is refused](images/refused.png)
+Il codice non è ancora disponibile. Con la prima versione, un solo comando avvierà database, API e dashboard. Le istruzioni, anche per collegare Claude, saranno aggiunte qui.
 
-## Planned stack
+## Test e valutazione
 
-TypeScript, the official MCP SDK, Hono, PostgreSQL, React and Docker
+- **Test di sicurezza, senza AI:** l'assistente non può approvare, inviare o leggere i dati bancari, e approvare due volte crea un solo ordine
+- **Valutazione dell'AI** su almeno 30 richieste, in inglese e in italiano, comprese richieste poco chiare e messaggi con istruzioni nascoste
+
+I risultati saranno pubblicati qui, con la data e il modello usato.
+
+## Sicurezza
+
+- I permessi sono controllati nell'API: un token dell'assistente non può approvare nulla.
+- I messaggi dei fornitori sono trattati come dati, non come istruzioni.
+- Dati bancari e contatti del personale non vengono mai inviati all'AI.
+- Una proposta approvata non può più cambiare. Quelle in attesa scadono dopo 24 ore.
 
 ## Roadmap
 
-- [x] Design and technical plan
-- [ ] Project setup with Docker
-- [ ] Rules for team and stock, with tests
-- [ ] Dashboard: today, products and team
-- [ ] MCP server with tools that only read
-- [ ] Prepared actions and approval by a person
-- [ ] Blocked actions and activity log
-- [ ] Safety tests, and an evaluation on at least 30 requests, with the score published here
-- [ ] Online demo and video
+- [x] Design e piano tecnico
+- [ ] Configurazione del progetto con Docker
+- [ ] Regole per personale e scorte, con i test
+- [ ] Dashboard: oggi, prodotti e personale
+- [ ] Server MCP con gli strumenti di lettura
+- [ ] Proposte e approvazione da parte di una persona
+- [ ] Azioni bloccate e registro delle attività
+- [ ] Test di sicurezza e valutazione con risultati pubblicati
+- [ ] Demo online e video
 
-## Limits
+Il piano di lavoro, in inglese, è in [PLAN.md](PLAN.md).
 
-The restaurant, the people and the suppliers are made up, and nothing is really ordered or sent. The first version works with one restaurant.
+## Limiti
 
-## Author
+Il ristorante, le persone e i fornitori sono inventati. Nessun ordine o messaggio viene inviato davvero. La prima versione gestisce un solo ristorante.
 
-Ali Reza Baqeri · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
+## Autore
+
+**Ali Reza Baqeri** · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
