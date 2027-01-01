@@ -1,0 +1,41 @@
+{
+  "name": "restaurant-assistant-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A restaurant dashboard that Claude can use through MCP. A person approves every action.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "up": "docker compose up -d --wait && npm run db:setup && npm run dev",
+    "dev": "tsx watch --env-file=.env --include \"src/**/*.tsx\" src/node.ts",
+    "start": "tsx --env-file=.env src/node.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src tests evals public",
+    "db:generate": "drizzle-kit generate",
+    "db:setup": "tsx --env-file=.env src/db/setup.ts",
+    "db:reset": "tsx --env-file=.env src/db/setup.ts --reset",
+    "connect": "tsx --env-file=.env src/mcp/connect.ts",
+    "eval": "tsx --env-file=.env evals/run.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.7",
+    "postgres": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "oxlint": "^1.100.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

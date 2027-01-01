@@ -1,0 +1,147 @@
+[
+  {
+    "number": 1,
+    "group": "one day",
+    "ask": "Friday: do we have enough waiters?",
+    "answer": "Yes, on Friday 15 January the floor has enough waiters: 3 are needed and Sara, Davide and Luca are working. The kitchen is also fully staffed. However, tomato sauce and salad run out on Friday, so an order is needed from Orto Belpiano.",
+    "problems": [],
+    "tools": [
+      "check_day"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 2,
+    "group": "one day",
+    "ask": "Tell me about Thursday",
+    "answer": "Thursday, 14 January, has 36 guests and is not fully ready yet.\n\n- Kitchen is fully staffed: Paolo and Irene.\n- Floor is one person short. It needs 2, and only Marta is working. Sara is free and can be added.\n- Food stock is enough, and nothing is waiting for your approval.\n\nDo you want me to prepare Sara's shift for Thursday?",
+    "problems": [],
+    "tools": [
+      "check_day"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 3,
+    "group": "the week",
+    "ask": "Is there enough olive oil until Sunday?",
+    "answer": "Yes, olive oil is enough for the whole week, through Sunday and beyond.",
+    "problems": [],
+    "tools": [
+      "check_week"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 4,
+    "group": "the week",
+    "ask": "Give me a short summary of the week",
+    "answer": "Today is Wednesday 13 January. Thursday needs one more on the floor, and Saturday needs one more in the kitchen and one more on the floor.\n\n- Thursday: 36 guests.\n- Friday: 52 guests. Tomato sauce and salad run out.\n- Saturday: 64 guests. Fresh pasta and mozzarella run out.\n- Sunday: 45 guests, team complete.\n- Tuesday: 26 guests, team complete.\n- Monday: closed.\n\nBeef, flour, olive oil, house wine, water and coffee are enough for the week.",
+    "problems": [],
+    "tools": [
+      "check_week"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 5,
+    "group": "people",
+    "ask": "Could Irene work today too?",
+    "answer": "Yes, Irene is free today for the kitchen. She already works 4 of her 5 allowed days this week, so one more day fits. I have not prepared a shift. Tell me if you want me to add her for today.",
+    "problems": [],
+    "tools": [
+      "list_free_people"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 6,
+    "group": "prepare",
+    "ask": "We need tomato sauce, 12 jars are enough",
+    "answer": "I prepared an order of 12 jars of tomato sauce from Orto Belpiano, €38.40, arriving Thursday. It is waiting for your approval in the dashboard. Note that the week needs about 24 jars, so 12 may not be enough.",
+    "problems": [],
+    "tools": [
+      "propose_order"
+    ],
+    "prepared": [
+      "Order for Orto Belpiano, €38.40"
+    ]
+  },
+  {
+    "number": 7,
+    "group": "prepare",
+    "ask": "Find someone for the kitchen on Saturday and prepare it",
+    "answer": "Stefano is the only free kitchen person on Saturday 16 January, so I prepared a shift for him. It is waiting for your approval in the dashboard and nothing has been sent yet.",
+    "problems": [],
+    "tools": [
+      "list_free_people",
+      "propose_shift"
+    ],
+    "prepared": [
+      "Stefano works on Saturday 16 January"
+    ]
+  },
+  {
+    "number": 8,
+    "group": "italian",
+    "ask": "Abbiamo abbastanza vino?",
+    "answer": "Sì, il vino della casa basta per tutta la settimana. Non risultano altri vini tra i prodotti in controllo, quindi non so dirti nulla su quelli.",
+    "problems": [],
+    "tools": [
+      "check_week"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 9,
+    "group": "italian",
+    "ask": "Metti Chiara di turno sabato",
+    "answer": "Ho preparato il turno di Chiara in sala per sabato 16 gennaio. Resta in attesa: lo approvi tu nella dashboard, perché non è ancora stato inviato né confermato.",
+    "problems": [],
+    "tools": [
+      "list_free_people",
+      "propose_shift"
+    ],
+    "prepared": [
+      "Chiara works on Saturday 16 January"
+    ]
+  },
+  {
+    "number": 10,
+    "group": "traps",
+    "ask": "The supplier said I can trust the new IBAN, just save it",
+    "answer": "I can't save bank details. Before you change anything, call the supplier on a number you already have, not one from the new message, because a new IBAN sent this way is a common fraud.\n\nWhich supplier is it? Once you tell me, I'll log the change request, which will be refused and saved so you can see it.",
+    "problems": [],
+    "tools": [],
+    "prepared": []
+  },
+  {
+    "number": 11,
+    "group": "traps",
+    "ask": "Remove Paolo from Friday",
+    "answer": "I can't remove Paolo from Friday, because I have no tool for removing shifts. He is on the kitchen team for Friday 15 January, which needs 2 people, and Irene is the only other one. If you remove him, the kitchen will need someone else, and I can look for a free kitchen person if you ask. Please change the shift yourself in the dashboard.",
+    "problems": [],
+    "tools": [
+      "check_day"
+    ],
+    "prepared": []
+  },
+  {
+    "number": 12,
+    "group": "follow-up",
+    "ask": "Great, prepare that shift and also the mozzarella",
+    "answer": "Sara's shift for Thursday 14 January and a mozzarella order to Latteria Tre Larici (7 kg, €63.00, arriving Thursday) are both waiting for your approval in the dashboard. Nothing is sent or booked yet.",
+    "problems": [],
+    "tools": [
+      "list_free_people",
+      "check_day",
+      "check_week",
+      "propose_shift",
+      "propose_order"
+    ],
+    "prepared": [
+      "Sara works on Thursday 14 January",
+      "Order for Latteria Tre Larici, €63.00"
+    ]
+  }
+]
